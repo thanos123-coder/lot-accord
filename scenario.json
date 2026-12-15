@@ -1,0 +1,62 @@
+{
+  "title": "Orchard loses one storage space",
+  "note": "Orchard can store only four packs. Splitting Carton A sends seven packs to Harbor and four to Orchard, leaving one pack unplaced.",
+  "input": {
+    "sites": [
+      {
+        "site": "Harbor",
+        "capacity": 10
+      },
+      {
+        "site": "Orchard",
+        "capacity": 4
+      }
+    ],
+    "needs": [
+      {
+        "site": "Harbor",
+        "category": "Stationery",
+        "requested": 7
+      },
+      {
+        "site": "Orchard",
+        "category": "Stationery",
+        "requested": 5
+      },
+      {
+        "site": "Harbor",
+        "category": "Bags",
+        "requested": 3
+      }
+    ],
+    "lots": [
+      {
+        "lot": "Carton A",
+        "category": "Stationery",
+        "packs": 12,
+        "divisible": true
+      },
+      {
+        "lot": "Carton B",
+        "category": "Bags",
+        "packs": 3,
+        "divisible": false
+      }
+    ]
+  },
+  "table": "surplus",
+  "expected": [
+    {
+      "scenario": "Intact",
+      "lot": "Carton A",
+      "category": "Stationery",
+      "packs": 12
+    },
+    {
+      "scenario": "Allow selected split",
+      "lot": "Carton A",
+      "category": "Stationery",
+      "packs": 1
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Lot Accord",
+  "slug": "lot-accord",
+  "job": "Plan how charities could share indivisible lots of donated supplies without exceeding their stated storage limits.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "You coordinate donated stationery across partner charities. One carton of 12 packs cannot fit at sites requesting seven and five packs. If the donor allows it to be opened, both requests could be met without adding storage.",
+  "tables": {
+    "sites": "Each site code has capacity in whole standard packs across all categories.",
+    "needs": "Each site and category pair appears once with requested whole packs.",
+    "lots": "Give each lot a unique code, category, positive whole packs and a divisible boolean. At most one lot may be marked for the comparison."
+  },
+  "method": "First fit intact lots in descending size, retaining input order for ties. Choose the site with the smallest remaining compatible room that can accept the lot. Room is the lesser of unmet category demand and unused total capacity. Replay intact lots except the marked one, then divide that lot into the remaining eligible spaces, largest space first. Break site ties in row order.",
+  "handoff": "Review deliveries for proposed lot shares, balances for unmet requests and free room, and surplus for packs held back. Try marking a different lot before requesting donor consent.",
+  "limits": "A standard pack must occupy comparable space across categories. The greedy plan can miss a stronger combination. Delivery arrangements require separate confirmation.",
+  "checks": "The 12-pack example moves from zero to 12 assigned packs. A site with four free spaces never receives five, even if its category request is ten.",
+  "pilot": "Replay one donation intake and compare unplaced packs and sites requiring follow-up with the original allocation.",
+  "review": {
+    "change": "Added pairwise warnings when redirects reuse a carton, exceed shared storage or exceed a category request.",
+    "guide": "Use the proposal numbers in sameCarton, sharedSpace and sharedDemand to identify incompatible rows of intactRedirects. Each pair is listed under its first conflict.",
+    "test": "Two five-pack cartons sent to a site with six spaces conflict. Ten spaces remove that conflict unless the cartons exceed demand for one category.",
+    "limit": "These checks compare pairs against the intact plan. Three or more redirects can exhaust space or demand even when every pair fits."
+  },
+  "upgrade": {
+    "table": "intactRedirects",
+    "title": "Try moving one unopened carton",
+    "guide": "Read moveLot, from and to before sending the surplus to deliverSurplusTo. Each row is an independent change to the intact plan.",
+    "example": "With five pens at A and room and demand for five at B, move the pens to B so A can take four folders. If B needs only four pens the move fails.",
+    "change": "Added one-carton redirects that fit both residual storage and demand without splitting the surplus lot.",
+    "limit": "Evaluate each proposal on its own. Two proposals may use the same free space or the same carton."
+  },
+  "tip": "Compare unmet requests with free space and unplaced packs in the same category. A full site needs more room before it can accept another delivery."
+}

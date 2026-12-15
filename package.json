@@ -1,0 +1,19 @@
+{
+  "name": "lot-accord",
+  "version": "0.2.0",
+  "description": "Plan how charities could share indivisible lots of donated supplies without exceeding their stated storage limits.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "lot-accord": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

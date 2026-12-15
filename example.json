@@ -1,0 +1,43 @@
+{
+  "sites": [
+    {
+      "site": "Harbor",
+      "capacity": 10
+    },
+    {
+      "site": "Orchard",
+      "capacity": 5
+    }
+  ],
+  "needs": [
+    {
+      "site": "Harbor",
+      "category": "Stationery",
+      "requested": 7
+    },
+    {
+      "site": "Orchard",
+      "category": "Stationery",
+      "requested": 5
+    },
+    {
+      "site": "Harbor",
+      "category": "Bags",
+      "requested": 3
+    }
+  ],
+  "lots": [
+    {
+      "lot": "Carton A",
+      "category": "Stationery",
+      "packs": 12,
+      "divisible": true
+    },
+    {
+      "lot": "Carton B",
+      "category": "Bags",
+      "packs": 3,
+      "divisible": false
+    }
+  ]
+}
